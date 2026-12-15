@@ -1,6 +1,22 @@
-# LoRA vs full fine-tuning — paper draft
+# LoRA vs. Full Fine-Tuning: Comparable Accuracy, Bounded Savings
 
-Dec 14, 2026 · @Karam
+*A controlled study of accuracy, memory and compute with RoBERTa-base on GLUE*
+
+**Research Paper**
+
+Research question C4: Can LoRA achieve performance comparable to full fine-tuning while reducing computational requirements?
+
+**Karam Hamad**
+
+Neptun code: JITJ8M
+
+Artificial Intelligence — Project Work
+
+University of Szeged
+
+December 2026
+
+---
 
 **Abstract.** Low-rank adaptation (LoRA) is widely reported to match full fine-tuning (FT) at a fraction of the cost, usually on the evidence of trainable-parameter counts and single runs. We test this claim with RoBERTa-base on three GLUE tasks (SST-2, MRPC and RTE). We compare FT, two LoRA configurations, BitFit and a head-only baseline under equal tuning budgets, three paired seeds and a pre-declared equivalence test, with costs measured on one GPU. LoRA is within one point of FT on every task and statistically equivalent to it on SST-2. On the two small tasks, three seeds cannot decide. Attention-only LoRA needs 40–50% less training memory, and its checkpoints are 140 times smaller. Its per-step compute saving (34–36%), however, is capped by a two-thirds analytical bound, and it reached 99% of FT's accuracy in only two of nine runs. A rank-8 truncation of FT's own update keeps 98–101% of FT's accuracy, so LoRA's shortfall is not a lack of rank.
 
