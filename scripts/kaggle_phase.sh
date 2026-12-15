@@ -13,6 +13,9 @@ mkdir -p logs
 
 push_results () {   # $1 = commit message
   [ -z "${GITHUB_TOKEN:-}" ] && { echo "(no token: not pushing)"; return; }
+  # Only push from Kaggle (or to an explicit test remote): never from a dev machine's debug run.
+  [ ! -d /kaggle/working ] && [ -z "${PUSH_URL:-}" ] && { echo "(not on Kaggle: not pushing)"; return; }
+  grep -lq '"debug_tiny": true' results/*.json 2>/dev/null && { echo "(debug results present: not pushing)"; return; }
   python src/collect.py > "logs/collect_${STAMP}.txt" 2>&1
   for d in results preds profiles tables splits logs; do [ -e "$d" ] && git add -A "$d"; done
   git -c user.name="Karam Hamad" -c user.email="KaramDevX@users.noreply.github.com" commit -qm "$1" || return 0
