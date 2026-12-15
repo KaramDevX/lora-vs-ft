@@ -1,5 +1,5 @@
-# Versions are recorded in every run JSON. Pin these to the versions of your first Kaggle
-# session (pip freeze | grep -E "torch|transformers|peft|datasets") before Phase 1.
+# Versions are recorded in every run JSON. Kaggle image used for the pilot (2026-12-15):
+# Python 3.13, torch 2.11.0+cu130, transformers 5.20.2, peft 0.21.2, datasets 4.8.5.
 torch>=2.3
 transformers>=4.44
 peft>=0.12
@@ -8,4 +8,4 @@ numpy
 pandas
 scipy
 pyyaml
-pynvml
+nvidia-ml-py      # provides the pynvml module

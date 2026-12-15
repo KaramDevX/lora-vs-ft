@@ -131,7 +131,8 @@ def pilot_report(df: pd.DataFrame, cfg: dict) -> str | None:
         lines.append(
             f"- **{r.method}** — status {r.status}; dev {fmt(r.dev_best)}, test {fmt(r.test_acc)} "
             f"(majority baseline {fmt(majority)}); peak {fmt(r.peak_mem_gb, 2)} GB; "
-            f"{fmt(sps, 3)} s/step; non-finite losses {r.nonfinite_losses}; best at step {r.best_step}/{r.steps}")
+            f"{fmt(sps, 3)} s/step; non-finite losses {ifmt(r.nonfinite_losses)}; "
+            f"best at step {ifmt(r.best_step)}/{ifmt(r.steps)}")
     lines += ["", "## Gate checklist", "",
               "- [ ] All five methods finished with status done",
               "- [ ] FT and both LoRA runs clearly above the majority baseline on dev and test",
@@ -172,6 +173,10 @@ def budget_estimate(p: pd.DataFrame, cfg: dict) -> list[str]:
     rows.append(f"| **total** | | **{total_h:.1f}** |")
     rows += ["", "Assumes tokens/s on other tasks equals RTE's; dynamic padding makes this approximate."]
     return rows
+
+
+def ifmt(x):
+    return "n/a" if x is None or (isinstance(x, float) and np.isnan(x)) else str(int(x))
 
 
 def fmt(x, nd=3):

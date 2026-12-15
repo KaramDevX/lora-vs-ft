@@ -117,7 +117,7 @@ def length_coverage(task: str, tcfg: dict, model_name: str) -> dict:
 
     ds = load_dataset(GLUE_HUB_ID, task)["train"]
     tok = AutoTokenizer.from_pretrained(model_name)
-    enc = tok(*[ds[k] for k in tcfg["text_keys"]], truncation=False)
+    enc = tok(*[list(ds[k]) for k in tcfg["text_keys"]], truncation=False)   # datasets>=4 returns Column objects
     lens = np.array([len(x) for x in enc["input_ids"]])
     return {
         "task": task, "max_len": tcfg["max_len"],

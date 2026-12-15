@@ -46,6 +46,7 @@ def build(method: str, model_name: str, num_labels: int, lora: dict | None = Non
         for n, p in model.named_parameters():
             p.requires_grad = n.startswith(HEAD_KEY)
     elif family == "lora":
+        _disable_peft_torchao()
         from peft import LoraConfig, TaskType, get_peft_model
 
         lc = LoraConfig(
@@ -59,6 +60,18 @@ def build(method: str, model_name: str, num_labels: int, lora: dict | None = Non
         raise ValueError(method)
 
     return model, param_report(model)
+
+
+def _disable_peft_torchao() -> None:
+    """Kaggle images ship torchao 0.10, which recent peft rejects with an ImportError when it
+    checks every layer for torchao quantisation. We never use torchao, so tell peft it is absent."""
+    try:
+        import peft.import_utils as iu
+        import peft.tuners.lora.torchao as lt
+        iu.is_torchao_available = lambda: False
+        lt.is_torchao_available = lambda: False
+    except Exception:
+        pass
 
 
 def method_family(method: str) -> str:
