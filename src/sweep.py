@@ -24,23 +24,40 @@ from common import RESULTS_DIR, ROOT, load_config
 TRAIN = ROOT / "src" / "train.py"
 
 
-def tuned_lrs(results_dir: Path = RESULTS_DIR) -> dict:
-    """{(task, base_method): best_lr} from finished tune runs at seed 0. Ties -> smaller LR."""
+def tuned_lrs(results_dir: Path = RESULTS_DIR, cfg: dict | None = None) -> dict:
+    """{(task, base_method): best_lr} from finished seed-0 tuning runs of the families that
+    configs/experiments.yaml `lr_selection` names for each task. Ties -> smaller LR."""
+    cfg = cfg or load_config()
     best = {}
-    for p in results_dir.glob("tune_*.json"):
-        r = json.loads(p.read_text())
-        if r.get("status") != "done":
-            continue
-        c = r["config"]
-        key = (c["task"], c["base_method"])
-        cand = (r["best"]["dev_acc"], -c["lr"])
-        if key not in best or cand > best[key][0]:
-            best[key] = (cand, c["lr"])
+    for task, fams in cfg.get("lr_selection", {}).items():
+        for fam in fams:
+            for p in results_dir.glob(f"{fam}_{task}_*.json"):
+                r = json.loads(p.read_text())
+                c = r.get("config", {})
+                if r.get("status") != "done" or c.get("family") != fam or c.get("seed") != 0:
+                    continue
+                key = (c["task"], c["base_method"])
+                cand = (r["best"]["dev_acc"], -c["lr"])
+                if key not in best or cand > best[key][0]:
+                    best[key] = (cand, c["lr"])
     return {k: v[1] for k, v in best.items()}
 
 
+def tuning_runs(results_dir: Path = RESULTS_DIR, cfg: dict | None = None) -> list[dict]:
+    """All finished tuning records that count towards LR selection."""
+    cfg = cfg or load_config()
+    out = []
+    for task, fams in cfg.get("lr_selection", {}).items():
+        for fam in fams:
+            for p in results_dir.glob(f"{fam}_{task}_*.json"):
+                r = json.loads(p.read_text())
+                if r.get("status") == "done" and r["config"].get("family") == fam:
+                    out.append(r)
+    return out
+
+
 def expand(cfg: dict, families: list[str], only_tasks=None, only_methods=None) -> list[dict]:
-    runs, lrs = [], tuned_lrs()
+    runs, lrs = [], tuned_lrs(cfg=cfg)
     for fam in families:
         f = cfg["families"][fam]
         for task in f["tasks"]:
@@ -92,6 +109,8 @@ def _lrs(f, cfg, task, method, tuned) -> list:
         return cfg["methods"][method]["lr_grid"]
     if spec == "auto":
         return [tuned.get((task, method))]          # None -> not yet tunable, skipped at run time
+    if isinstance(spec, dict) and "per_task" in spec:
+        return list(spec["per_task"].get(task, {}).get(method, []))
     if isinstance(spec, dict):
         return [spec[method]]
     return [float(spec)]

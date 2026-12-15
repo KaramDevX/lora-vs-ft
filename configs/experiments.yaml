@@ -58,7 +58,15 @@ methods:
   head_only:
     lr_grid: [1.0e-4, 5.0e-4, 1.0e-3, 5.0e-3]
 
-# Run families. lr: auto = best dev LR from the tune family (seed 0) for that task/method.
+# Which tuning families decide the LR used by `lr: auto` runs (seed 0, best dev accuracy, ties -> smaller LR).
+# Revised after Phase 1 (2026-12-15): SST-2 is re-tuned at its full 3 epochs because 1-epoch tuning put
+# 4 of 5 SST-2 picks on the top edge of their grids; MRPC/RTE edge picks get one extra grid step.
+lr_selection:
+  sst2: [tune_sst2_full]
+  mrpc: [tune, tune_ext]
+  rte: [tune, tune_ext]
+
+# Run families. lr: auto = the LR chosen by lr_selection for that task/method.
 families:
   pilot:                         # Phase 0 gate: every method once on RTE, seed 0, mid-grid LR
     tasks: [rte]
@@ -70,6 +78,26 @@ families:
     methods: [ft, lora_qv, lora_all, bitfit, head_only]
     seeds: [0]
     lr: grid
+  tune_ext:                      # one step beyond each MRPC/RTE grid-edge pick from `tune`
+    tasks: [mrpc, rte]
+    methods: [ft, lora_qv, lora_all, head_only]
+    seeds: [0]
+    lr:
+      per_task:
+        mrpc: {ft: [5.0e-6], lora_all: [5.0e-5], lora_qv: [2.0e-3]}
+        rte: {head_only: [1.0e-2]}
+  tune_sst2_full:                # SST-2 re-tuned at the full 3-epoch budget, grids extended at the top edge
+    tasks: [sst2]
+    methods: [ft, lora_qv, lora_all, bitfit, head_only]
+    seeds: [0]
+    lr:
+      per_task:
+        sst2:
+          ft: [1.0e-5, 2.0e-5, 3.0e-5, 5.0e-5]
+          lora_qv: [1.0e-4, 3.0e-4, 5.0e-4, 1.0e-3, 2.0e-3]
+          lora_all: [1.0e-4, 3.0e-4, 5.0e-4, 1.0e-3, 2.0e-3]
+          bitfit: [1.0e-4, 5.0e-4, 1.0e-3, 3.0e-3, 1.0e-2]
+          head_only: [1.0e-4, 5.0e-4, 1.0e-3, 5.0e-3, 1.0e-2]
   main:
     tasks: [sst2, mrpc, rte]
     methods: [ft, lora_qv, lora_all, bitfit, head_only]

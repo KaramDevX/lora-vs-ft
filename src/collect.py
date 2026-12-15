@@ -52,22 +52,27 @@ def load_runs() -> pd.DataFrame:
 
 
 def tuning_table(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
-    """One row per task x method: dev accuracy at each LR of its own grid, chosen LR, edge flag."""
-    t = df[(df.family == "tune") & (df.status == "done")]
-    if t.empty:
-        return t
+    """One row per task x method over the tuning families that decide its LR (configs `lr_selection`):
+    dev accuracy at every LR tried, the chosen LR, and whether it sits on the edge of what was tried."""
     import sweep
-    chosen = sweep.tuned_lrs()                 # same rule the sweep uses (ties -> smaller LR)
+    recs = sweep.tuning_runs(cfg=cfg)
+    if not recs:
+        return pd.DataFrame()
+    chosen = sweep.tuned_lrs(cfg=cfg)
+    rows = {}
+    for r in recs:
+        c = r["config"]
+        rows.setdefault((c["task"], c["base_method"]), []).append((c["lr"], r["best"]["dev_acc"], c["family"]))
     out = []
-    for (task, m), g in t.groupby(["task", "base_method"]):
-        grid = cfg["methods"][m]["lr_grid"]
-        best = g[g.lr == chosen[(task, m)]].iloc[0]
-        curve = "  ".join(f"{lr:g}:{g.loc[g.lr == lr, 'dev_best'].max():.3f}" if (g.lr == lr).any()
-                          else f"{lr:g}:--" for lr in grid)
-        out.append({"task": task, "method": m, "dev_by_lr": curve, "chosen_lr": best.lr,
-                    "chosen_dev": round(best.dev_best, 4),
-                    "on_grid_edge": best.lr in (min(grid), max(grid)),
-                    "complete": g.lr.nunique() == len(grid)})
+    for (task, m), v in sorted(rows.items()):
+        v.sort()
+        lrs = [x[0] for x in v]
+        lr = chosen[(task, m)]
+        out.append({"task": task, "method": m,
+                    "dev_by_lr": "  ".join(f"{a:g}:{d:.3f}" for a, d, _ in v),
+                    "families": ",".join(sorted({f for *_, f in v})),
+                    "chosen_lr": lr, "chosen_dev": round(max(d for a, d, _ in v if a == lr), 4),
+                    "on_grid_edge": lr in (min(lrs), max(lrs)), "n_lrs": len(lrs)})
     return pd.DataFrame(out)
 
 
