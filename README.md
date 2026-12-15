@@ -8,6 +8,14 @@ a rank-truncation oracle and time-to-target costing.
 Every run writes one JSON to `results/`. Every table comes from `src/collect.py`.
 No number in the paper is typed by hand.
 
+## Documents
+
+- [`docs/blueprint.md`](docs/blueprint.md): the full research and writing plan (hypotheses, design, analyses, schedule)
+- [`docs/paper_draft.md`](docs/paper_draft.md): paper draft so far (Sections 1.2-1.3, Fig. 1)
+- [`docs/citation_ledger.md`](docs/citation_ledger.md): what each reference is cited for, with locators
+
+These are exports of the live working documents; they are refreshed in the repo at each phase.
+
 ## Layout
 
 ```
