@@ -3,4 +3,5 @@ __pycache__/
 ckpts/*
 !ckpts/.gitkeep
 *.log
+!logs/*.log
 *.tmp

@@ -122,6 +122,19 @@ python src/sweep.py --families a1_rank a2_modules a3_datasize --shard 0 --nshard
 `python src/sweep.py --families <f> --dry_run` lists the runs without starting them.
 Runs needing a tuned LR are skipped with a message until the `tune` family is finished.
 
+## Running a phase on Kaggle (current setup)
+
+The notebook "lora-vs-ft pilot" (GPU T4 x2, Internet on, Kaggle secret `GITHUB_TOKEN` attached) has one cell:
+
+```
+!cd /kaggle/working && rm -rf lora-vs-ft && git clone -q https://github.com/KaramDevX/lora-vs-ft.git && python lora-vs-ft/scripts/kaggle_run.py tune
+```
+
+Replace `tune` with the phase (`main`, `a1_rank a2_modules a3_datasize`, `profile`) and use Save Version → Save & Run All.
+`scripts/kaggle_phase.sh` runs both GPUs, pushes partial results every 30 minutes and final results at the end
+(results/, preds/, profiles/, tables/, splits/, logs/). Runs already in the repo are skipped.
+The secret is a fine-grained token limited to this repository (Contents: read and write).
+
 ## Keeping results between Kaggle sessions
 
 Sessions stop after 12 hours and idle time still uses quota. Finished runs are never redone:
