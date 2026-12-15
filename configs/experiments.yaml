@@ -62,9 +62,11 @@ methods:
 # Revised after Phase 1 (2026-12-15): SST-2 is re-tuned at its full 3 epochs because 1-epoch tuning put
 # 4 of 5 SST-2 picks on the top edge of their grids; MRPC/RTE edge picks get one extra grid step.
 lr_selection:
-  sst2: [tune_sst2_full]
-  mrpc: [tune, tune_ext]
-  rte: [tune, tune_ext]
+  sst2: [tune]
+  mrpc: [tune]
+  rte: [tune]
+# Deadline version (2026-12-15 19:00): round-2 families below were planned but not run; the reduced study
+# uses round-1 picks. The full-plan families stay in this file for completeness.
 
 # Run families. lr: auto = the LR chosen by lr_selection for that task/method.
 families:
@@ -98,6 +100,38 @@ families:
           lora_all: [1.0e-4, 3.0e-4, 5.0e-4, 1.0e-3, 2.0e-3]
           bitfit: [1.0e-4, 5.0e-4, 1.0e-3, 3.0e-3, 1.0e-2]
           head_only: [1.0e-4, 5.0e-4, 1.0e-3, 5.0e-3, 1.0e-2]
+  # ---- reduced study for the 2026-12-15 deadline -------------------------------------------
+  main_fast:                     # seeds 1-2; seed 0 = the `tune` run at the chosen LR (identical config)
+    tasks: [sst2, mrpc, rte]
+    methods: [ft, lora_qv, lora_all, bitfit, head_only]
+    seeds: [1, 2]
+    lr: auto
+    epochs: {sst2: 1}            # SST-2 at 1 epoch, matching how its LR was tuned
+    save_ckpt_for: [ft]
+    save_adapter_for: [lora_qv]
+  abl_fast_rank:                 # H5: r in {1, 64}; r = 8 comes from the main comparison
+    tasks: [mrpc]
+    methods: [lora_qv]
+    seeds: [0, 1]
+    lr: auto
+    sweep: {r: [1, 64]}
+    save_adapter: true
+  abl_fast_ffn:                  # H10: FFN-only at the LoRA-qv budget (276,480 vs 294,912 params)
+    tasks: [mrpc]
+    methods: [lora_qv]
+    seeds: [0, 1]
+    lr: auto
+    variants:
+      - {targets: ffn, r: 3}
+  abl_fast_data:                 # H7: small-data points on SST-2
+    tasks: [sst2]
+    methods: [ft, lora_qv]
+    seeds: [0]
+    lr: auto
+    epochs: {sst2: 1}
+    sweep: {train_size: [500, 4000]}
+    min_steps: 1000
+  # ---- full plan ---------------------------------------------------------------------------------
   main:
     tasks: [sst2, mrpc, rte]
     methods: [ft, lora_qv, lora_all, bitfit, head_only]

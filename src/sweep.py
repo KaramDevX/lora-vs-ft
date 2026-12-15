@@ -73,6 +73,8 @@ def expand(cfg: dict, families: list[str], only_tasks=None, only_methods=None) -
                     base.setdefault("method", method)
                     if fam == "tune" and tcfg.get("tune_epochs"):
                         base["epochs"] = tcfg["tune_epochs"]
+                    if isinstance(f.get("epochs"), dict) and task in f["epochs"]:
+                        base["epochs"] = f["epochs"][task]
                     if method in f.get("save_ckpt_for", []):
                         base["save_ckpt"] = True
                     if method in f.get("save_adapter_for", []) or f.get("save_adapter"):

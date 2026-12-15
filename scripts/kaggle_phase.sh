@@ -8,6 +8,8 @@
 set -u
 cd "$(dirname "$0")/.."
 PHASE="$*"
+DEADLINE=0
+if [ "$PHASE" = "deadline" ]; then DEADLINE=1; PHASE="main_fast abl_fast_rank abl_fast_ffn abl_fast_data"; fi
 STAMP=$(date -u +%Y%m%dT%H%MZ)
 mkdir -p logs
 
@@ -56,6 +58,18 @@ else
   grep -hE "^(failed|oom)" logs/${STAMP}_shard*.log && tail -n 40 logs/${STAMP}_shard*.log
   # keep only status lines in the committed logs (full logs stay in the Kaggle output)
   for f in logs/${STAMP}_shard*.log; do [ -d /kaggle/working ] && cp "$f" "/kaggle/working/$(basename "$f")"; grep -E "^(\[|done|failed|oom|skip)" "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
+fi
+
+if [ "$DEADLINE" = "1" ]; then
+  push_results "Results: reduced study runs ($STAMP)"
+  echo "== reduced profiling (GPU 0) + checkpoint analyses (GPU 1), in parallel"
+  CUDA_VISIBLE_DEVICES=0 python src/profile_run.py --batch_sizes 16 32 64 --seq_lens 128 --repeats 1 --steps 150 2>&1 \
+    | grep -E "^(done|oom)" > "logs/profile_${STAMP}.log" &
+  PP=$!
+  CUDA_VISIBLE_DEVICES=1 python src/analysis_gpu.py 2>&1 | grep -vE "Warning|warn|LOAD REPORT|UNEXPECTED|MISSING|^Key|^---|Notes|can be ignored|newly initialized|^$" \
+    > "logs/analysis_${STAMP}.log"
+  wait $PP
+  cat "logs/profile_${STAMP}.log" "logs/analysis_${STAMP}.log"
 fi
 
 echo "== collect"
