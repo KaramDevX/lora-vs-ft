@@ -1,0 +1,46 @@
+{
+  "kind": "inference",
+  "method": "lora_qv",
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "datasets": "4.8.5",
+    "cuda_available": true,
+    "hostname": "9a5cca8aac03",
+    "timestamp": "2026-12-15T19:51:21+0000",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 1,
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu_mem_total_gb": 14.56,
+    "driver": "580.178.04"
+  },
+  "debug_tiny": false,
+  "latency": {
+    "unmerged_b1": {
+      "median_ms": 39.55086750011105,
+      "q1_ms": 38.152776249717135,
+      "q3_ms": 43.53572249988247
+    },
+    "unmerged_b32": {
+      "median_ms": 72.00488250009585,
+      "q1_ms": 71.17970174977017,
+      "q3_ms": 81.7866980000872
+    },
+    "merged_b1": {
+      "median_ms": 29.324670000278275,
+      "q1_ms": 28.45664125015901,
+      "q3_ms": 30.20785825015082
+    },
+    "merged_b32": {
+      "median_ms": 67.53805149992331,
+      "q1_ms": 66.82747800027755,
+      "q3_ms": 67.99517099989316
+    }
+  },
+  "merge_max_abs_logit_diff": 8.195638656616211e-08,
+  "checkpoint_bytes": 3561800
+}

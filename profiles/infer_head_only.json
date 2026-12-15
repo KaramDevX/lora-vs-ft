@@ -1,0 +1,35 @@
+{
+  "kind": "inference",
+  "method": "head_only",
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "datasets": "4.8.5",
+    "cuda_available": true,
+    "hostname": "9a5cca8aac03",
+    "timestamp": "2026-12-15T19:51:21+0000",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 1,
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu_mem_total_gb": 14.56,
+    "driver": "580.178.04"
+  },
+  "debug_tiny": false,
+  "latency": {
+    "model_b1": {
+      "median_ms": 26.35744600001999,
+      "q1_ms": 25.971405499831235,
+      "q3_ms": 26.894065500300712
+    },
+    "model_b32": {
+      "median_ms": 65.23686599985012,
+      "q1_ms": 64.62397374980355,
+      "q3_ms": 65.83063674997902
+    }
+  },
+  "checkpoint_bytes": 2370993
+}

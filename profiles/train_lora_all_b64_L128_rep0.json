@@ -1,0 +1,73 @@
+{
+  "kind": "train",
+  "method": "lora_all",
+  "batch_size": 64,
+  "seq_len": 128,
+  "repeat": 0,
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "datasets": "4.8.5",
+    "cuda_available": true,
+    "hostname": "9a5cca8aac03",
+    "timestamp": "2026-12-15T19:51:21+0000",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 1,
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu_mem_total_gb": 14.56,
+    "driver": "580.178.04"
+  },
+  "debug_tiny": false,
+  "params": {
+    "params_total": 125974274,
+    "params_base_model": 124647170,
+    "params_trainable": 1919234,
+    "params_trainable_excl_head": 1327104,
+    "params_head": 592130,
+    "params_lora_adapter": 1327104,
+    "trainable_pct": 1.5397333128381494,
+    "trainable_excl_head_pct": 1.0646884321561412
+  },
+  "memory_gb": {
+    "after_load": 0.4728,
+    "after_forward": 4.3784,
+    "after_backward": 0.4804,
+    "after_optimizer_step": 0.4947,
+    "parts_gb": {
+      "weights": 0.4728,
+      "activations_fwd": 3.9056,
+      "gradients": 0.0076,
+      "optimizer_states": 0.0143
+    }
+  },
+  "peak_alloc_gb": 4.7417311668396,
+  "peak_reserved_gb": 4.78515625,
+  "step_time_s": {
+    "median": 0.5292236665004566,
+    "q1": 0.5270296925000366,
+    "q3": 0.5331040352498349
+  },
+  "fwd_s": {
+    "median": 0.23911421966552734,
+    "q1": 0.2374914436340332,
+    "q3": 0.2410264434814453
+  },
+  "bwd_s": {
+    "median": 0.2841353302001953,
+    "q1": 0.2826547164916992,
+    "q3": 0.2856300811767578
+  },
+  "opt_s": {
+    "median": 0.005373264074325561,
+    "q1": 0.005287208199501038,
+    "q3": 0.005538743853569031
+  },
+  "throughput_samples_s": 120.75726092953786,
+  "energy_j": 5241.219006310997,
+  "steps_timed": 150,
+  "status": "done"
+}

@@ -1,0 +1,20 @@
+[1/20] --family main_fast --task sst2 --method ft --base_method ft --seed 1 --lr 2e-05 --epochs 1 --save_ckpt
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+done: main_fast_sst2_ft_s1_3fb6bb7b4d3f.json  test_acc=0.9415137614678899  wall=304s
+[2/20] --family main_fast --task sst2 --method lora_qv --base_method lora_qv --seed 1 --lr 0.001 --epochs 1 --save_adapter
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+done: main_fast_sst2_lora_qv_s1_6aedfba68013.json  test_acc=0.9357798165137615  wall=200s
+[3/20] --family main_fast --task sst2 --method lora_all --base_method lora_all --seed 1 --lr 0.001 --epochs 1
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+done: main_fast_sst2_lora_all_s1_7e712d5b64f9.json  test_acc=0.9369266055045872  wall=319s
+[4/20] --family main_fast --task sst2 --method bitfit --base_method bitfit --seed 1 --lr 0.003 --epochs 1
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+done: main_fast_sst2_bitfit_s1_6a31d0f6ae3e.json  test_acc=0.9334862385321101  wall=158s
+[5/20] --family main_fast --task sst2 --method head_only --base_method head_only --seed 1 --lr 0.005 --epochs 1
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+done: main_fast_sst2_head_only_s1_ae1aa2b0ca58.json  test_acc=0.8394495412844036  wall=101s
+[6/20] --family main_fast --task mrpc --method ft --base_method ft --seed 1 --lr 1e-05 --save_ckpt
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+done: main_fast_mrpc_ft_s1_57a2a0f8c042.json  test_acc=0.8823529411764706  wall=549s
+[7/20] --family main_fast --task mrpc --method lora_qv --base_method lora_qv --seed 1 --lr 0.001 --save_adapter
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base

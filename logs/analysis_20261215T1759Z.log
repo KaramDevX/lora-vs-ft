@@ -1,0 +1,99 @@
+== main_fast_mrpc_ft_s1_57a2a0f8c042
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2497.61it/s]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2616.80it/s]
+   rank 1: test acc 0.8186
+   rank 2: test acc 0.8701
+   rank 4: test acc 0.8897
+   rank 8: test acc 0.8922
+   rank 16: test acc 0.8897
+   rank 32: test acc 0.8824
+   rank 64: test acc 0.8775
+   rank 128: test acc 0.8799
+   rank 768: test acc 0.8824
+   rank full: test acc 0.8824
+== main_fast_mrpc_ft_s2_cd17ab42b865
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2357.85it/s]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2499.20it/s]
+   rank 1: test acc 0.8186
+   rank 2: test acc 0.8676
+   rank 4: test acc 0.8824
+   rank 8: test acc 0.8897
+   rank 16: test acc 0.8824
+   rank 32: test acc 0.8873
+   rank 64: test acc 0.8848
+   rank 128: test acc 0.8873
+   rank 768: test acc 0.8873
+   rank full: test acc 0.8873
+== main_fast_rte_ft_s1_607e5ea2d3af
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2356.44it/s]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2654.03it/s]
+   rank 1: test acc 0.7509
+   rank 2: test acc 0.7437
+   rank 4: test acc 0.7292
+   rank 8: test acc 0.7473
+   rank 16: test acc 0.7690
+   rank 32: test acc 0.7762
+   rank 64: test acc 0.7834
+   rank 128: test acc 0.7834
+   rank 768: test acc 0.7762
+   rank full: test acc 0.7762
+== main_fast_rte_ft_s2_674dfcd2963e
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2492.08it/s]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2343.87it/s]
+   rank 1: test acc 0.6787
+   rank 2: test acc 0.7690
+   rank 4: test acc 0.7292
+   rank 8: test acc 0.7509
+   rank 16: test acc 0.7798
+   rank 32: test acc 0.7653
+   rank 64: test acc 0.7653
+   rank 128: test acc 0.7581
+   rank 768: test acc 0.7509
+   rank full: test acc 0.7509
+== main_fast_sst2_ft_s1_3fb6bb7b4d3f
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2399.26it/s]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2530.98it/s]
+   rank 1: test acc 0.9186
+   rank 2: test acc 0.9335
+   rank 4: test acc 0.9335
+   rank 8: test acc 0.9323
+   rank 16: test acc 0.9358
+   rank 32: test acc 0.9358
+   rank 64: test acc 0.9358
+   rank 128: test acc 0.9392
+   rank 768: test acc 0.9415
+   rank full: test acc 0.9415
+== main_fast_sst2_ft_s2_09916f1f9753
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2297.07it/s]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2636.50it/s]
+   rank 1: test acc 0.9094
+   rank 2: test acc 0.9220
+   rank 4: test acc 0.9312
+   rank 8: test acc 0.9312
+   rank 16: test acc 0.9312
+   rank 32: test acc 0.9312
+   rank 64: test acc 0.9323
+   rank 128: test acc 0.9346
+   rank 768: test acc 0.9369
+   rank full: test acc 0.9369
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2577.62it/s]
+== abl_fast_rank_mrpc_lora_qv_r1_s0_42cf37a0db7f: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2384.22it/s]
+== abl_fast_rank_mrpc_lora_qv_r1_s1_4d3eca3b5919: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2529.47it/s]
+== abl_fast_rank_mrpc_lora_qv_r64_s0_98d5d2a99745: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2713.27it/s]
+== abl_fast_rank_mrpc_lora_qv_r64_s1_d365f5b9d981: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 3183.10it/s]
+== main_fast_mrpc_lora_qv_s1_4e5a0923ae04: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2428.06it/s]
+== main_fast_mrpc_lora_qv_s2_4145747bba2b: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2543.99it/s]
+== main_fast_rte_lora_qv_s1_7ef70d6a3619: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2484.10it/s]
+== main_fast_rte_lora_qv_s2_d49bd9a3951e: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2357.90it/s]
+== main_fast_sst2_lora_qv_s1_6aedfba68013: spectral done
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 2299.41it/s]
+== main_fast_sst2_lora_qv_s2_f173056a1258: spectral done
+analysis written
