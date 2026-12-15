@@ -1,0 +1,108 @@
+{
+  "run_id": "9a89d0604684",
+  "name": "pilot_rte_lora_all_s0_9a89d0604684",
+  "config": {
+    "family": "pilot",
+    "task": "rte",
+    "method": "lora_all",
+    "base_method": "lora_all",
+    "seed": 0,
+    "lr": 0.0005,
+    "model": "roberta-base",
+    "targets": "all",
+    "r": 8,
+    "alpha": 16,
+    "lora_dropout": 0.1,
+    "rslora": false,
+    "train_size": null,
+    "epochs": 20,
+    "min_steps": null,
+    "max_steps": 5,
+    "batch_size": 16,
+    "max_len": 256,
+    "debug_tiny": true,
+    "save_ckpt": false,
+    "save_adapter": false,
+    "split_seed": 42,
+    "optim": {
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.06,
+      "max_grad_norm": 1.0,
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "fp16": true
+    },
+    "eval_every_steps": null,
+    "eval_every_epochs": 0.5,
+    "lora": {
+      "targets": "all",
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.1
+    }
+  },
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.27.1",
+    "peft": "0.21.2",
+    "datasets": "5.2.0",
+    "cuda_available": false,
+    "hostname": "vm",
+    "timestamp": "2026-12-15T10:25:26+0100"
+  },
+  "status": "done",
+  "params": {
+    "params_total": 104194,
+    "params_base_model": 89858,
+    "params_trainable": 18626,
+    "params_trainable_excl_head": 14336,
+    "params_head": 4290,
+    "params_lora_adapter": 14336,
+    "trainable_pct": 20.72826014378241,
+    "trainable_excl_head_pct": 15.954060851565805
+  },
+  "data": {
+    "hub_id": "synthetic",
+    "n_train": 800,
+    "n_dev": 200,
+    "n_test": 200
+  },
+  "steps_total": 5,
+  "steps_per_epoch": 50,
+  "eval_every": 5,
+  "train_time_s": 0.32808238799999856,
+  "tokens": 1529,
+  "nonfinite_losses": 0,
+  "peak_mem_alloc_gb": null,
+  "peak_mem_reserved_gb": null,
+  "best": {
+    "dev_acc": 0.475,
+    "dev_f1_pos": 0.6440677966101694,
+    "step": 5,
+    "train_time_s": 0.32808238799999856
+  },
+  "curve": [
+    {
+      "step": 5,
+      "epoch": 0.1,
+      "train_time_s": 0.32808238799999856,
+      "tokens": 1529,
+      "dev_acc": 0.475,
+      "dev_f1_pos": 0.6440677966101694,
+      "loss": 0.6928406357765198
+    }
+  ],
+  "test": {
+    "acc": 0.505,
+    "f1_macro": 0.33554817275747506,
+    "f1_pos": 0.6710963455149501
+  },
+  "preds_file": "preds/pilot_rte_lora_all_s0_9a89d0604684.npz",
+  "ckpt": null,
+  "wall_time_s": 0.7812473773956299
+}
