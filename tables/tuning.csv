@@ -1,0 +1,4 @@
+task,method,dev_by_lr,chosen_lr,chosen_dev,on_grid_edge,complete
+sst2,ft,1e-05:0.930  2e-05:0.936  3e-05:0.934  5e-05:0.934,2e-05,0.9365,False,True
+sst2,lora_all,0.0001:0.916  0.0003:0.925  0.0005:0.933  0.001:0.934,0.001,0.9345,True,True
+sst2,lora_qv,0.0001:0.907  0.0003:0.917  0.0005:0.916  0.001:0.921,0.001,0.9215,True,True
