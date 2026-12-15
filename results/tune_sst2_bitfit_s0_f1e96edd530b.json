@@ -56,5 +56,145 @@
     "gpu_mem_total_gb": 14.56,
     "driver": "580.178.04"
   },
-  "status": "running"
+  "status": "done",
+  "params": {
+    "params_total": 124647170,
+    "params_base_model": 124647170,
+    "params_trainable": 694274,
+    "params_trainable_excl_head": 102144,
+    "params_head": 592130,
+    "params_lora_adapter": 0,
+    "trainable_pct": 0.5569913861662483,
+    "trainable_excl_head_pct": 0.08194650548424004
+  },
+  "data": {
+    "hub_id": "nyu-mll/glue",
+    "dataset_fingerprint": "e0f6962d602757cb",
+    "n_train": 65349,
+    "n_dev": 2000,
+    "n_test": 872
+  },
+  "steps_total": 2043,
+  "steps_per_epoch": 2043,
+  "eval_every": 200,
+  "train_time_s": 142.4186224309999,
+  "tokens": 938613,
+  "nonfinite_losses": 0,
+  "peak_mem_alloc_gb": 1.2456040382385254,
+  "peak_mem_reserved_gb": 1.3671875,
+  "best": {
+    "dev_acc": 0.903,
+    "dev_f1_pos": 0.9125338142470695,
+    "step": 1800,
+    "train_time_s": 125.38714521099996
+  },
+  "curve": [
+    {
+      "step": 200,
+      "epoch": 0.09789525208027411,
+      "train_time_s": 15.191140039999937,
+      "tokens": 92320,
+      "dev_acc": 0.863,
+      "dev_f1_pos": 0.8796133567662566,
+      "loss": 0.5803823471069336
+    },
+    {
+      "step": 400,
+      "epoch": 0.19579050416054822,
+      "train_time_s": 30.1803072109999,
+      "tokens": 183909,
+      "dev_acc": 0.883,
+      "dev_f1_pos": 0.8956289027653881,
+      "loss": 0.36911800503730774
+    },
+    {
+      "step": 600,
+      "epoch": 0.2936857562408223,
+      "train_time_s": 45.134575542999755,
+      "tokens": 276077,
+      "dev_acc": 0.887,
+      "dev_f1_pos": 0.9004405286343612,
+      "loss": 0.18746399879455566
+    },
+    {
+      "step": 800,
+      "epoch": 0.39158100832109644,
+      "train_time_s": 58.62747512499959,
+      "tokens": 366923,
+      "dev_acc": 0.8915,
+      "dev_f1_pos": 0.9051987767584098,
+      "loss": 0.46154364943504333
+    },
+    {
+      "step": 1000,
+      "epoch": 0.48947626040137054,
+      "train_time_s": 71.1114750119998,
+      "tokens": 457058,
+      "dev_acc": 0.8995,
+      "dev_f1_pos": 0.9090909090909091,
+      "loss": 0.16865497827529907
+    },
+    {
+      "step": 1200,
+      "epoch": 0.5873715124816447,
+      "train_time_s": 83.93058680099989,
+      "tokens": 548218,
+      "dev_acc": 0.8955,
+      "dev_f1_pos": 0.9067380633645694,
+      "loss": 0.3710167407989502
+    },
+    {
+      "step": 1400,
+      "epoch": 0.6852667645619187,
+      "train_time_s": 97.10126957399984,
+      "tokens": 640286,
+      "dev_acc": 0.8985,
+      "dev_f1_pos": 0.9094962104324565,
+      "loss": 0.2384248971939087
+    },
+    {
+      "step": 1600,
+      "epoch": 0.7831620166421929,
+      "train_time_s": 111.13786615999993,
+      "tokens": 733833,
+      "dev_acc": 0.895,
+      "dev_f1_pos": 0.9077328646748682,
+      "loss": 0.35795795917510986
+    },
+    {
+      "step": 1800,
+      "epoch": 0.8810572687224669,
+      "train_time_s": 125.38714521099996,
+      "tokens": 827660,
+      "dev_acc": 0.903,
+      "dev_f1_pos": 0.9125338142470695,
+      "loss": 0.07349520921707153
+    },
+    {
+      "step": 2000,
+      "epoch": 0.9789525208027411,
+      "train_time_s": 139.17816780099997,
+      "tokens": 919436,
+      "dev_acc": 0.8995,
+      "dev_f1_pos": 0.9101475189986589,
+      "loss": 0.12864571809768677
+    },
+    {
+      "step": 2043,
+      "epoch": 1.0,
+      "train_time_s": 142.4186224309999,
+      "tokens": 938613,
+      "dev_acc": 0.8985,
+      "dev_f1_pos": 0.9093345243412237,
+      "loss": 0.7519119381904602
+    }
+  ],
+  "test": {
+    "acc": 0.9208715596330275,
+    "f1_macro": 0.9208339747612901,
+    "f1_pos": 0.9225589225589226
+  },
+  "preds_file": "preds/tune_sst2_bitfit_s0_f1e96edd530b.npz",
+  "ckpt": null,
+  "wall_time_s": 167.40706157684326
 }

@@ -1,0 +1,200 @@
+{
+  "run_id": "7b8f1ea75c08",
+  "name": "tune_sst2_head_only_s0_7b8f1ea75c08",
+  "config": {
+    "family": "tune",
+    "task": "sst2",
+    "method": "head_only",
+    "base_method": "head_only",
+    "seed": 0,
+    "lr": 0.0005,
+    "model": "roberta-base",
+    "targets": null,
+    "r": null,
+    "alpha": null,
+    "lora_dropout": null,
+    "rslora": null,
+    "train_size": null,
+    "epochs": 1.0,
+    "min_steps": null,
+    "max_steps": null,
+    "batch_size": 32,
+    "max_len": 128,
+    "debug_tiny": false,
+    "save_ckpt": false,
+    "save_adapter": false,
+    "split_seed": 42,
+    "optim": {
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.06,
+      "max_grad_norm": 1.0,
+      "adam_betas": [
+        0.9,
+        0.999
+      ],
+      "adam_eps": 1e-08,
+      "fp16": true
+    },
+    "eval_every_steps": 200,
+    "eval_every_epochs": null,
+    "lora": null
+  },
+  "env": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "datasets": "4.8.5",
+    "cuda_available": true,
+    "hostname": "245b540c653d",
+    "timestamp": "2026-12-15T10:19:27+0000",
+    "gpu_name": "Tesla T4",
+    "gpu_count": 1,
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu_mem_total_gb": 14.56,
+    "driver": "580.178.04"
+  },
+  "status": "done",
+  "params": {
+    "params_total": 124647170,
+    "params_base_model": 124647170,
+    "params_trainable": 592130,
+    "params_trainable_excl_head": 0,
+    "params_head": 592130,
+    "params_lora_adapter": 0,
+    "trainable_pct": 0.4750448806820083,
+    "trainable_excl_head_pct": 0.0
+  },
+  "data": {
+    "hub_id": "nyu-mll/glue",
+    "dataset_fingerprint": "e0f6962d602757cb",
+    "n_train": 65349,
+    "n_dev": 2000,
+    "n_test": 872
+  },
+  "steps_total": 2043,
+  "steps_per_epoch": 2043,
+  "eval_every": 200,
+  "train_time_s": 87.22365602199989,
+  "tokens": 938613,
+  "nonfinite_losses": 0,
+  "peak_mem_alloc_gb": 0.6217060089111328,
+  "peak_mem_reserved_gb": 0.771484375,
+  "best": {
+    "dev_acc": 0.823,
+    "dev_f1_pos": 0.8376146788990826,
+    "step": 1000,
+    "train_time_s": 43.47451756600003
+  },
+  "curve": [
+    {
+      "step": 200,
+      "epoch": 0.09789525208027411,
+      "train_time_s": 9.372459660999994,
+      "tokens": 92320,
+      "dev_acc": 0.558,
+      "dev_f1_pos": 0.7163029525032092,
+      "loss": 0.6570186614990234
+    },
+    {
+      "step": 400,
+      "epoch": 0.19579050416054822,
+      "train_time_s": 18.192395599000065,
+      "tokens": 183909,
+      "dev_acc": 0.627,
+      "dev_f1_pos": 0.7471186440677966,
+      "loss": 0.8553848266601562
+    },
+    {
+      "step": 600,
+      "epoch": 0.2936857562408223,
+      "train_time_s": 26.830584400000134,
+      "tokens": 276077,
+      "dev_acc": 0.7885,
+      "dev_f1_pos": 0.8285366842318606,
+      "loss": 0.450716495513916
+    },
+    {
+      "step": 800,
+      "epoch": 0.39158100832109644,
+      "train_time_s": 35.11498405300017,
+      "tokens": 366923,
+      "dev_acc": 0.797,
+      "dev_f1_pos": 0.8338788870703764,
+      "loss": 0.5711110234260559
+    },
+    {
+      "step": 1000,
+      "epoch": 0.48947626040137054,
+      "train_time_s": 43.47451756600003,
+      "tokens": 457058,
+      "dev_acc": 0.823,
+      "dev_f1_pos": 0.8376146788990826,
+      "loss": 0.5547199249267578
+    },
+    {
+      "step": 1200,
+      "epoch": 0.5873715124816447,
+      "train_time_s": 51.893190087999756,
+      "tokens": 548218,
+      "dev_acc": 0.81,
+      "dev_f1_pos": 0.8419301164725458,
+      "loss": 0.6077985763549805
+    },
+    {
+      "step": 1400,
+      "epoch": 0.6852667645619187,
+      "train_time_s": 60.303482803999486,
+      "tokens": 640286,
+      "dev_acc": 0.813,
+      "dev_f1_pos": 0.843906510851419,
+      "loss": 0.42868566513061523
+    },
+    {
+      "step": 1600,
+      "epoch": 0.7831620166421929,
+      "train_time_s": 68.84236434399963,
+      "tokens": 733833,
+      "dev_acc": 0.81,
+      "dev_f1_pos": 0.8423236514522822,
+      "loss": 0.614311695098877
+    },
+    {
+      "step": 1800,
+      "epoch": 0.8810572687224669,
+      "train_time_s": 77.15858417399977,
+      "tokens": 827660,
+      "dev_acc": 0.8215,
+      "dev_f1_pos": 0.8484076433121019,
+      "loss": 0.46823930740356445
+    },
+    {
+      "step": 2000,
+      "epoch": 0.9789525208027411,
+      "train_time_s": 85.38060709499996,
+      "tokens": 919436,
+      "dev_acc": 0.8205,
+      "dev_f1_pos": 0.8480744815911976,
+      "loss": 0.42682111263275146
+    },
+    {
+      "step": 2043,
+      "epoch": 1.0,
+      "train_time_s": 87.22365602199989,
+      "tokens": 938613,
+      "dev_acc": 0.8205,
+      "dev_f1_pos": 0.8472990216928966,
+      "loss": 0.5860961675643921
+    }
+  ],
+  "test": {
+    "acc": 0.8279816513761468,
+    "f1_macro": 0.8279590258377133,
+    "f1_pos": 0.8299319727891157
+  },
+  "preds_file": "preds/tune_sst2_head_only_s0_7b8f1ea75c08.npz",
+  "ckpt": null,
+  "wall_time_s": 112.31757307052612
+}
