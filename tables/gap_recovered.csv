@@ -1,0 +1,10 @@
+task,method,gap_recovered
+sst2,lora_qv,0.9473684210526305
+sst2,lora_all,1.0
+sst2,bitfit,0.9473684210526305
+mrpc,lora_qv,0.9861111111111108
+mrpc,lora_all,0.9305555555555559
+mrpc,bitfit,0.9027777777777776
+rte,lora_qv,0.8548387096774192
+rte,lora_all,0.951612903225807
+rte,bitfit,0.8709677419354839
