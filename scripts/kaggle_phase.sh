@@ -23,8 +23,11 @@ push_results () {   # $1 = commit message
   git -c user.name="Karam Hamad" -c user.email="KaramDevX@users.noreply.github.com" commit -qm "$1" || return 0
   local url="${PUSH_URL:-https://x-access-token:${GITHUB_TOKEN}@github.com/KaramDevX/lora-vs-ft.git}"
   for attempt in 1 2 3; do
-    git pull -q --rebase "$url" main 2>&1 | sed "s/${GITHUB_TOKEN}/***/g"
-    if git push -q "$url" HEAD:main 2>&1 | sed "s/${GITHUB_TOKEN}/***/g"; then echo "pushed: $1"; return; fi
+    # --autostash: runs still writing files must not block the rebase onto newer remote commits
+    git pull -q --rebase --autostash "$url" main 2>&1 | sed "s/${GITHUB_TOKEN}/***/g"
+    git push -q "$url" HEAD:main 2>&1 | sed "s/${GITHUB_TOKEN}/***/g"
+    if [ "${PIPESTATUS[0]}" -eq 0 ]; then echo "pushed: $1"; return; fi   # sed's status would hide a failed push
+    echo "push attempt $attempt failed"
     sleep 10
   done
   echo "WARNING: push failed; results are still in this version's output"
