@@ -1,0 +1,11 @@
+# Versions are recorded in every run JSON. Pin these to the versions of your first Kaggle
+# session (pip freeze | grep -E "torch|transformers|peft|datasets") before Phase 1.
+torch>=2.3
+transformers>=4.44
+peft>=0.12
+datasets>=2.20
+numpy
+pandas
+scipy
+pyyaml
+pynvml

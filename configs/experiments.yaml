@@ -1,0 +1,124 @@
+# Single source of truth for every run in the study.
+# Mirrors blueprint Stages 3, 4 and 6. Change values here, never in code.
+
+model: roberta-base
+split_seed: 42          # dev carve and nested data-size subsets
+
+tasks:
+  sst2:
+    text_keys: [sentence]
+    num_labels: 2
+    dev_size: 2000
+    max_len: 128
+    batch_size: 32
+    epochs: 3
+    eval_every_steps: 200      # dense dev evaluation for time-to-target (7.9)
+    seeds: [0, 1, 2]
+    tune_epochs: 1             # LR sweep uses 1 epoch on SST-2 (budget)
+  mrpc:
+    text_keys: [sentence1, sentence2]
+    num_labels: 2
+    dev_size: 400
+    max_len: 256
+    batch_size: 16
+    epochs: 20
+    eval_every_epochs: 0.5
+    seeds: [0, 1, 2, 3, 4]
+  rte:
+    text_keys: [sentence1, sentence2]
+    num_labels: 2
+    dev_size: 250
+    max_len: 256
+    batch_size: 16
+    epochs: 20
+    eval_every_epochs: 0.5
+    seeds: [0, 1, 2, 3, 4]
+
+# Shared optimisation settings (Stage 4.1)
+optim:
+  weight_decay: 0.01        # not applied to bias / LayerNorm (same rule for every method)
+  warmup_ratio: 0.06
+  max_grad_norm: 1.0
+  adam_betas: [0.9, 0.999]
+  adam_eps: 1.0e-8
+  fp16: true
+
+# Methods (Stage 3.3). lr_grid = 4 values each (Stage 4.2)
+methods:
+  ft:
+    lr_grid: [1.0e-5, 2.0e-5, 3.0e-5, 5.0e-5]
+  lora_qv:
+    lr_grid: [1.0e-4, 3.0e-4, 5.0e-4, 1.0e-3]
+    lora: {targets: qv, r: 8, alpha: 16, dropout: 0.1}
+  lora_all:
+    lr_grid: [1.0e-4, 3.0e-4, 5.0e-4, 1.0e-3]
+    lora: {targets: all, r: 8, alpha: 16, dropout: 0.1}
+  bitfit:
+    lr_grid: [1.0e-4, 5.0e-4, 1.0e-3, 3.0e-3]
+  head_only:
+    lr_grid: [1.0e-4, 5.0e-4, 1.0e-3, 5.0e-3]
+
+# Run families. lr: auto = best dev LR from the tune family (seed 0) for that task/method.
+families:
+  pilot:                         # Phase 0 gate: every method once on RTE, seed 0, mid-grid LR
+    tasks: [rte]
+    methods: [ft, lora_qv, lora_all, bitfit, head_only]
+    seeds: [0]
+    lr: {ft: 2.0e-5, lora_qv: 5.0e-4, lora_all: 5.0e-4, bitfit: 1.0e-3, head_only: 1.0e-3}
+  tune:
+    tasks: [sst2, mrpc, rte]
+    methods: [ft, lora_qv, lora_all, bitfit, head_only]
+    seeds: [0]
+    lr: grid
+  main:
+    tasks: [sst2, mrpc, rte]
+    methods: [ft, lora_qv, lora_all, bitfit, head_only]
+    seeds: task_default
+    lr: auto
+    save_ckpt_for: [ft]          # fp16 checkpoints for oracle + spectral analysis (7.4, 7.8)
+    save_adapter_for: [lora_qv, lora_all]   # A, B matrices for spectral analysis
+  a1_rank:                       # H5
+    tasks: [mrpc, rte]
+    methods: [lora_qv]
+    seeds: [0, 1, 2]
+    lr: auto
+    sweep: {r: [1, 2, 4, 16, 64]}            # r=8 reused from main; alpha = 2r
+    save_adapter: true
+  a2_modules:                    # H5 / H10, matched budget ~0.28-0.30M adapter params
+    tasks: [mrpc, rte]
+    methods: [lora_qv]
+    seeds: [0, 1, 2]
+    lr: auto
+    variants:
+      - {targets: q, r: 16}
+      - {targets: v, r: 16}
+      - {targets: qkvo, r: 4}
+      - {targets: ffn, r: 3}
+  a3_datasize:                   # H7
+    tasks: [sst2]
+    methods: [ft, lora_qv, bitfit]
+    seeds: [0, 1, 2]
+    lr: auto
+    sweep: {train_size: [500, 2000, 8000, 32000]}   # full size reused from main
+    min_steps: 1000
+  a5_scaling:                    # optional: rsLoRA rule + Hu et al.'s alpha = 8
+    # rsLoRA scales by alpha/sqrt(r). alpha = 2*sqrt(8) = 5.657 makes its scale equal ours (2) at r = 8,
+    # so the two rules agree at the tuned point and differ only as r moves away from 8.
+    tasks: [mrpc]
+    methods: [lora_qv]
+    seeds: [0, 1, 2]
+    lr: auto
+    variants:
+      - {r: 4, rslora: true, alpha: 5.657}
+      - {r: 64, rslora: true, alpha: 5.657}
+      - {r: 8, alpha: 8}
+
+# Profiling grid (Stage 5.2). Run on the reference GPU only.
+profile:
+  methods: [ft, lora_qv, lora_all, bitfit, head_only]
+  batch_sizes: [8, 16, 32, 64]
+  seq_lens: [128, 256]
+  steps: 300
+  warmup_steps: 20
+  repeats: 3
+  latency: {batch_sizes: [1, 32], seq_len: 128, warmup: 10, iters: 100}
