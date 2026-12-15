@@ -1,6 +1,6 @@
-# Status — 2026-12-14
+# Status — 2026-12-15
 
-Phase 0 code is complete and tested offline. Next: run the pilot on Kaggle (README, "Phase 0").
+**Phase 0 pilot passed on Kaggle** (see docs/pilot_log.md). Next: Phase 1 LR tuning (60 runs, ~4.5 GPU-hours).
 
 ## Tested offline (tiny random model, synthetic data, CPU)
 - All five methods train end to end, directly and through `sweep.py`

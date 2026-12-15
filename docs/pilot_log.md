@@ -32,3 +32,55 @@ inference 24.9 ms (batch 1) / 50.6 ms (batch 32); FT checkpoint 475.5 MiB.
 - BitFit beat FT on RTE test with one seed (0.791 vs 0.744). Single-seed RTE differences of this size are within
   the expected seed spread; the main runs will tell.
 - Head-only barely beats the majority baseline, so the floor is low and "gap recovered" will be well defined.
+
+## Run 2 — 2026-12-15, Version 2 "Phase 0 pilot rerun (LoRA fix)", commit 47dca38
+
+Same environment as run 1. Total run time 1,418 s. **Gate passed.**
+
+### Data checks
+| Task | max_len | Coverage | p99 length | Train / dev / test |
+| --- | --- | --- | --- | --- |
+| SST-2 | 128 | 100.0% | 45 | 65,349 / 2,000 / 872 |
+| MRPC | 256 | 100.0% | 82 | 3,268 / 400 / 408 |
+| RTE | 256 | 99.92% | 196 | 2,240 / 250 / 277 |
+
+### Pilot runs (RTE, seed 0, mid-grid LR, 20 epochs = 2,800 steps)
+| Method | Dev acc | Test acc | Peak mem (GB) | s/step | Best step |
+| --- | --- | --- | --- | --- | --- |
+| FT (2e-5) | 0.772 | 0.755 | 3.25 | 0.161 | 1750 |
+| LoRA-qv (5e-4) | 0.756 | 0.765 | 1.97 | 0.099 | 1470 |
+| LoRA-all (5e-4) | 0.752 | 0.758 | 2.80 | 0.159 | 2450 |
+| BitFit (1e-3) | 0.772 | 0.780 | 1.77 | 0.090 | 1680 |
+| Head-only (1e-3) | 0.604 | 0.563 | 0.80 | 0.044 | 2450 |
+
+Majority baseline 0.527. No non-finite losses. One seed each: these are smoke-test numbers, not results.
+
+### Profiling smoke run (batch 32, length 128, T4)
+| | FT | LoRA-qv |
+| --- | --- | --- |
+| Peak allocated memory | 3.22 GB | 1.92 GB (−40%) |
+| Weights / fwd activations / grads / Adam states (GB) | 0.47 / 1.72 / 0.55 / 0.95 | 0.47 / 1.31 / 0.003 / 0.007 |
+| Step time (fwd / bwd / opt), s | 0.219 (0.050 / 0.117 / 0.053) | 0.148 (0.064 / 0.081 / 0.002) (−33%) |
+| Throughput | 146 samples/s | 217 samples/s |
+| Energy per 300 steps | 4,346 J | 2,944 J |
+| Inference, batch 1 / 32 | 23.0 / 56.2 ms | unmerged 31.3 / 62.7 ms; merged 24.6 / 57.3 ms |
+| Checkpoint | 475.5 MiB | 3.4 MiB |
+| Merge check | — | max logit difference 8.2e-8 |
+
+Early signals worth tracking (not claims yet): the per-step saving (−33%) sits right at the ~2/3 compute ceiling;
+LoRA's forward pass is slower than FT's (+29%) and its backward faster (−30%); unmerged LoRA adds ~36% latency at
+batch 1, which merging removes.
+
+### Issues found in run 2
+1. **Same-seed runs were not reproducible.** FT seed 0 gave test 0.744 (run 1) vs 0.755 (run 2); BitFit 0.791 vs 0.780;
+   head-only matched exactly. Cause: `CUBLAS_WORKSPACE_CONFIG` was set after CUDA was first initialised (the
+   environment capture touches CUDA first), and deterministic algorithms were not enforced.
+   Fix: set the variable at import time in `common.py` and call `torch.use_deterministic_algorithms(True, warn_only=True)`.
+   The main family re-runs seed 0, so tune-vs-main seed-0 pairs will confirm the fix on GPU.
+2. LoRA-all and head-only peaked late (epoch 17.5 of 20). Not a gate failure; watch `best_step` in tuning and extend
+   epochs for all methods if LoRA keeps peaking in the last 10% of training.
+
+### Budget re-estimate (from measured RTE tokens/s)
+tune 4.5 h · main 6.1 h · A1 2.6 h · A2 2.1 h · A3 0.5 h = **15.8 GPU-hours**, plus ~1.5 h profiling grid.
+With both T4s in parallel, about 9 hours of Kaggle quota (quota counts session time, not GPUs).
+Kaggle GPU used so far: ~38 minutes.

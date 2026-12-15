@@ -1,9 +1,14 @@
 """Shared helpers: config loading, run identity, environment capture, run records, seeding."""
 from __future__ import annotations
 
+import os
+
+# Must be set before CUDA/cuBLAS is first initialised (environment() touches CUDA early),
+# otherwise cuBLAS matmuls are not reproducible run to run (seen in pilot run 2).
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+
 import hashlib
 import json
-import os
 import platform
 import random
 import time
@@ -119,7 +124,6 @@ def environment() -> dict:
 def seed_everything(seed: int, deterministic: bool = True) -> None:
     """Call BEFORE building the model so the classifier head init is identical across
     methods for a given seed (this is what makes the design paired, Stage 4.3)."""
-    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -127,6 +131,8 @@ def seed_everything(seed: int, deterministic: bool = True) -> None:
     if deterministic:
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
+        # warn_only: ops without a deterministic kernel warn instead of failing the run
+        torch.use_deterministic_algorithms(True, warn_only=True)
 
 
 def device() -> torch.device:
